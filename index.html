@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ختمة القرآن الكريم - الحاج سامح علي القمبشاوي</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8d5a3;
+    --gold-dark: #8a6a1a;
+    --green-dark: #1a3a2a;
+    --cream: #fdf8ed;
+    --done-text: #a8e6c0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--green-dark);
+    min-height: 100vh;
+    font-family: 'Amiri', serif;
+    color: var(--cream);
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(201,168,76,0.06) 0%, transparent 60%);
+  }
+  .header {
+    text-align: center;
+    padding: 36px 20px 20px;
+    border-bottom: 2px solid rgba(201,168,76,0.3);
+    background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, transparent 100%);
+  }
+  .bismillah {
+    font-family: 'Scheherazade New', serif;
+    font-size: 2.2rem; color: var(--gold);
+    margin-bottom: 10px; text-shadow: 0 0 20px rgba(201,168,76,0.4);
+  }
+  .title { font-size: 1.5rem; color: var(--gold-light); margin-bottom: 6px; }
+  .subtitle { font-size: 1.05rem; color: rgba(253,248,237,0.7); margin-bottom: 4px; }
+  .dua { font-size: 0.95rem; color: var(--gold); margin-top: 8px; opacity: 0.85; }
+
+  .stats-bar {
+    display: flex; justify-content: center; gap: 24px;
+    padding: 14px 20px; background: rgba(0,0,0,0.2);
+    border-bottom: 1px solid rgba(201,168,76,0.15); flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-number { font-size: 1.6rem; font-weight: 700; color: var(--gold); display: block; }
+  .stat-label { font-size: 0.78rem; color: rgba(253,248,237,0.6); }
+
+  .progress-bar-wrap { padding: 10px 20px; background: rgba(0,0,0,0.15); }
+  .progress-bar-bg { background: rgba(255,255,255,0.1); border-radius: 20px; height: 10px; overflow: hidden; }
+  .progress-bar-fill {
+    height: 100%; border-radius: 20px;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+    transition: width 0.5s ease; width: 0%;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 14px; padding: 20px 16px 40px;
+    max-width: 1150px; margin: 0 auto;
+  }
+
+  .card {
+    background: linear-gradient(135deg, rgba(45,90,64,0.6) 0%, rgba(26,58,42,0.85) 100%);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 14px; padding: 16px;
+    transition: all 0.3s ease; position: relative; overflow: hidden;
+  }
+  .card.done {
+    background: linear-gradient(135deg, rgba(30,74,46,0.9) 0%, rgba(20,50,30,0.95) 100%);
+    border-color: rgba(168,230,192,0.35);
+  }
+
+  .card-header {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+  }
+  .juz-badge {
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    color: #1a1a0a; font-size: 0.82rem; font-weight: 700;
+    padding: 5px 12px; border-radius: 20px; white-space: nowrap; flex-shrink: 0;
+  }
+  .card.done .juz-badge { background: linear-gradient(135deg, #2d7a4f, #4aab6d); color: #fff; }
+  .surah-range { font-size: 0.85rem; color: var(--gold-light); line-height: 1.5; }
+  .card.done .surah-range { color: var(--done-text); }
+
+  /* ─── بلوك الآية ─── */
+  .ayah-block {
+    background: rgba(0,0,0,0.28);
+    border: 1px solid rgba(201,168,76,0.14);
+    border-radius: 10px; padding: 12px 14px;
+    display: flex; flex-direction: column; gap: 10px;
+    margin-bottom: 12px;
+  }
+  .ayah-section { display: flex; flex-direction: column; gap: 4px; }
+
+  .ayah-tag {
+    font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.5px;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .ayah-tag.start { color: #7ec8a4; }
+  .ayah-tag.end   { color: #e8c37a; }
+  .ayah-tag .dot {
+    width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+  }
+  .ayah-tag.start .dot { background: #7ec8a4; }
+  .ayah-tag.end .dot   { background: #e8c37a; }
+
+  .ayah-text {
+    font-family: 'Scheherazade New', serif;
+    font-size: 1.1rem; color: var(--cream);
+    line-height: 2; direction: rtl;
+  }
+  .card.done .ayah-text { color: #d4f5e2; }
+
+  .ayah-ref {
+    font-size: 0.72rem; color: rgba(232,213,163,0.7);
+    display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
+  }
+  .card.done .ayah-ref { color: rgba(168,230,192,0.65); }
+  .badge-num {
+    background: rgba(201,168,76,0.2); border-radius: 4px;
+    padding: 1px 7px; font-weight: 700; color: var(--gold-light);
+    font-size: 0.75rem;
+  }
+  .card.done .badge-num { background: rgba(78,180,120,0.2); color: #a8e6c0; }
+
+  .ayah-divider {
+    border: none; border-top: 1px dashed rgba(201,168,76,0.2); margin: 0;
+  }
+
+  .name-row { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .name-label { font-size: 0.8rem; color: rgba(253,248,237,0.5); white-space: nowrap; flex-shrink: 0; }
+  .name-input {
+    flex: 1; background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 6px; padding: 5px 10px;
+    color: var(--cream); font-family: 'Amiri', serif; font-size: 0.9rem;
+    outline: none; transition: border-color 0.2s;
+  }
+  .name-input:focus { border-color: var(--gold); }
+  .card.done .name-input { border-color: rgba(168,230,192,0.4); background: rgba(0,0,0,0.4); }
+
+  .check-btn {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 7px 14px; border-radius: 8px;
+    border: 1px solid rgba(201,168,76,0.4);
+    background: transparent; color: var(--gold-light);
+    font-family: 'Amiri', serif; font-size: 0.88rem;
+    cursor: pointer; transition: all 0.25s ease; width: 100%;
+  }
+  .check-btn:hover { background: rgba(201,168,76,0.14); border-color: var(--gold); }
+  .card.done .check-btn {
+    background: rgba(74,171,109,0.2); border-color: rgba(168,230,192,0.5); color: var(--done-text);
+  }
+
+  .done-stamp {
+    position: absolute; top: 10px; left: 12px;
+    font-size: 0.72rem; color: #4aab6d;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .card.done .done-stamp { opacity: 1; }
+
+  .footer {
+    text-align: center; padding: 20px;
+    color: rgba(253,248,237,0.35); font-size: 0.8rem;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="bismillah">﷽</div>
+  <div class="title">ختمة القرآن الكريم</div>
+  <div class="subtitle">إهداءً لروح المرحوم</div>
+  <div class="subtitle" style="color:var(--gold);font-size:1.15rem;margin-top:4px;">الحاج سامح علي القمبشاوي</div>
+  <div class="dua">رحمه الله وأسكنه فسيح جناته 🤍</div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat"><span class="stat-number" id="countDone">0</span><span class="stat-label">جزء تمّ</span></div>
+  <div class="stat"><span class="stat-number" id="countLeft">30</span><span class="stat-label">جزء متبقي</span></div>
+  <div class="stat"><span class="stat-number" id="countPercent">0%</span><span class="stat-label">نسبة الإنجاز</span></div>
+</div>
+
+<div class="progress-bar-wrap">
+  <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<div class="footer">اللهم اجعل القرآن شفيعًا لروح الحاج سامح يوم القيامة 🤍</div>
+
+<script>
+const ajzaa = [
+  { juz:1, fromSurah:"الفاتحة", toSurah:"البقرة",
+    from:{ ayah:"ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ", num:1, surah:"الفاتحة" },
+    to:{   ayah:"سَيَقُولُ ٱلسُّفَهَاءُ مِنَ ٱلنَّاسِ مَا وَلَّـٰهُمْ عَن قِبْلَتِهِمُ ٱلَّتِى كَانُوا۟ عَلَيْهَا", num:142, surah:"البقرة" } },
+
+  { juz:2, fromSurah:"البقرة", toSurah:"البقرة",
+    from:{ ayah:"سَيَقُولُ ٱلسُّفَهَاءُ مِنَ ٱلنَّاسِ مَا وَلَّـٰهُمْ عَن قِبْلَتِهِمُ ٱلَّتِى كَانُوا۟ عَلَيْهَا", num:142, surah:"البقرة" },
+    to:{   ayah:"وَٱللَّهُ بِمَا تَعْمَلُونَ بَصِيرٌ", num:252, surah:"البقرة" } },
+
+  { juz:3, fromSurah:"البقرة", toSurah:"آل عمران",
+    from:{ ayah:"تِلْكَ ٱلرُّسُلُ فَضَّلْنَا بَعْضَهُمْ عَلَىٰ بَعْضٍ", num:253, surah:"البقرة" },
+    to:{   ayah:"أُو۟لَـٰٓئِكَ هُمُ ٱلْمُفْلِحُونَ", num:92, surah:"آل عمران" } },
+
+  { juz:4, fromSurah:"آل عمران", toSurah:"النساء",
+    from:{ ayah:"لَن تَنَالُوا۟ ٱلْبِرَّ حَتَّىٰ تُنفِقُوا۟ مِمَّا تُحِبُّونَ", num:93, surah:"آل عمران" },
+    to:{   ayah:"فَلَا وَرَبِّكَ لَا يُؤْمِنُونَ حَتَّىٰ يُحَكِّمُوكَ فِيمَا شَجَرَ بَيْنَهُمْ", num:65, surah:"النساء" } },
+
+  { juz:5, fromSurah:"النساء", toSurah:"النساء",
+    from:{ ayah:"وَٱلْمُحْصَنَـٰتُ مِنَ ٱلنِّسَآءِ إِلَّا مَا مَلَكَتْ أَيْمَـٰنُكُمْ", num:24, surah:"النساء" },
+    to:{   ayah:"وَكَانَ ٱللَّهُ عَلِيمًا حَكِيمًا", num:147, surah:"النساء" } },
+
+  { juz:6, fromSurah:"النساء", toSurah:"المائدة",
+    from:{ ayah:"لَّا يُحِبُّ ٱللَّهُ ٱلْجَهْرَ بِٱلسُّوٓءِ مِنَ ٱلْقَوْلِ إِلَّا مَن ظُلِمَ", num:148, surah:"النساء" },
+    to:{   ayah:"وَلَقَدْ أَخَذَ ٱللَّهُ مِيثَـٰقَ بَنِىٓ إِسْرَٰٓءِيلَ", num:12, surah:"المائدة" } },
+
+  { juz:7, fromSurah:"المائدة", toSurah:"الأنعام",
+    from:{ ayah:"وَإِذَا سَمِعُوا۟ مَآ أُنزِلَ إِلَى ٱلرَّسُولِ تَرَىٰٓ أَعْيُنَهُمْ تَفِيضُ مِنَ ٱلدَّمْعِ", num:83, surah:"المائدة" },
+    to:{   ayah:"وَهُوَ ٱلَّذِى يَتَوَفَّىٰكُم بِٱلَّيْلِ وَيَعْلَمُ مَا جَرَحْتُم بِٱلنَّهَارِ", num:60, surah:"الأنعام" } },
+
+  { juz:8, fromSurah:"الأنعام", toSurah:"الأعراف",
+    from:{ ayah:"وَلَوْ أَنَّنَا نَزَّلْنَآ إِلَيْهِمُ ٱلْمَلَـٰٓئِكَةَ وَكَلَّمَهُمُ ٱلْمَوْتَىٰ", num:111, surah:"الأنعام" },
+    to:{   ayah:"وَإِذَا لَمْ تَأْتِهِم بِـَٔايَةٍ قَالُوا۟ لَوْلَا ٱجْتَبَيْتَهَا", num:203, surah:"الأعراف" } },
+
+  { juz:9, fromSurah:"الأعراف", toSurah:"الأنفال",
+    from:{ ayah:"قَالَ ٱلْمَلَأُ ٱلَّذِينَ ٱسْتَكْبَرُوا۟ مِن قَوْمِهِۦ لَنُخْرِجَنَّكَ يَـٰشُعَيْبُ", num:88, surah:"الأعراف" },
+    to:{   ayah:"يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِذَا لَقِيتُمْ فِئَةً فَٱثْبُتُوا۟", num:45, surah:"الأنفال" } },
+
+  { juz:10, fromSurah:"الأنفال", toSurah:"التوبة",
+    from:{ ayah:"وَٱعْلَمُوٓا۟ أَنَّمَا غَنِمْتُم مِّن شَىْءٍ فَأَنَّ لِلَّهِ خُمُسَهُۥ", num:41, surah:"الأنفال" },
+    to:{   ayah:"وَءَاخَرُونَ ٱعْتَرَفُوا۟ بِذُنُوبِهِمْ خَلَطُوا۟ عَمَلًا صَـٰلِحًا وَءَاخَرَ سَيِّئًا", num:102, surah:"التوبة" } },
+
+  { juz:11, fromSurah:"التوبة", toSurah:"هود",
+    from:{ ayah:"مَا كَانَ لِلنَّبِىِّ وَٱلَّذِينَ ءَامَنُوٓا۟ أَن يَسْتَغْفِرُوا۟ لِلْمُشْرِكِينَ", num:113, surah:"التوبة" },
+    to:{   ayah:"وَمَا مِن دَآبَّةٍ فِى ٱلْأَرْضِ إِلَّا عَلَى ٱللَّهِ رِزْقُهَا", num:6, surah:"هود" } },
+
+  { juz:12, fromSurah:"هود", toSurah:"يوسف",
+    from:{ ayah:"وَمَا مِن دَآبَّةٍ فِى ٱلْأَرْضِ إِلَّا عَلَى ٱللَّهِ رِزْقُهَا وَيَعْلَمُ مُسْتَقَرَّهَا", num:6, surah:"هود" },
+    to:{   ayah:"قَالَ هَلْ ءَامَنُكُمْ عَلَيْهِ إِلَّا كَمَآ أَمِنتُكُمْ عَلَىٰٓ أَخِيهِ مِن قَبْلُ", num:64, surah:"يوسف" } },
+
+  { juz:13, fromSurah:"يوسف", toSurah:"إبراهيم",
+    from:{ ayah:"وَمَآ أُبَرِّئُ نَفْسِىٓ ۚ إِنَّ ٱلنَّفْسَ لَأَمَّارَةٌۢ بِٱلسُّوٓءِ", num:53, surah:"يوسف" },
+    to:{   ayah:"وَلَا تَحْسَبَنَّ ٱللَّهَ غَـٰفِلًا عَمَّا يَعْمَلُ ٱلظَّـٰلِمُونَ", num:42, surah:"إبراهيم" } },
+
+  { juz:14, fromSurah:"الحجر", toSurah:"النحل",
+    from:{ ayah:"رُّبَمَا يَوَدُّ ٱلَّذِينَ كَفَرُوا۟ لَوْ كَانُوا۟ مُسْلِمِينَ", num:2, surah:"الحجر" },
+    to:{   ayah:"وَإِن تَعُدُّوا۟ نِعْمَةَ ٱللَّهِ لَا تُحْصُوهَآ ۗ إِنَّ ٱللَّهَ لَغَفُورٌ رَّحِيمٌ", num:18, surah:"النحل" } },
+
+  { juz:15, fromSurah:"الإسراء", toSurah:"الكهف",
+    from:{ ayah:"سُبْحَـٰنَ ٱلَّذِىٓ أَسْرَىٰ بِعَبْدِهِۦ لَيْلًا مِّنَ ٱلْمَسْجِدِ ٱلْحَرَامِ", num:1, surah:"الإسراء" },
+    to:{   ayah:"وَتَرَى ٱلشَّمْسَ إِذَا طَلَعَت تَّزَٰوَرُ عَن كَهْفِهِمْ ذَاتَ ٱلْيَمِينِ", num:17, surah:"الكهف" } },
+
+  { juz:16, fromSurah:"الكهف", toSurah:"طه",
+    from:{ ayah:"قَالَ أَلَمْ أَقُل لَّكَ إِنَّكَ لَن تَسْتَطِيعَ مَعِىَ صَبْرًا", num:75, surah:"الكهف" },
+    to:{   ayah:"فَٱصْبِرْ عَلَىٰ مَا يَقُولُونَ وَسَبِّحْ بِحَمْدِ رَبِّكَ قَبْلَ طُلُوعِ ٱلشَّمْسِ", num:130, surah:"طه" } },
+
+  { juz:17, fromSurah:"الأنبياء", toSurah:"الحج",
+    from:{ ayah:"ٱقْتَرَبَ لِلنَّاسِ حِسَابُهُمْ وَهُمْ فِى غَفْلَةٍ مُّعْرِضُونَ", num:1, surah:"الأنبياء" },
+    to:{   ayah:"هَـٰذَانِ خَصْمَانِ ٱخْتَصَمُوا۟ فِى رَبِّهِمْ", num:19, surah:"الحج" } },
+
+  { juz:18, fromSurah:"المؤمنون", toSurah:"النور",
+    from:{ ayah:"قَدْ أَفْلَحَ ٱلْمُؤْمِنُونَ", num:1, surah:"المؤمنون" },
+    to:{   ayah:"وَلَوْلَا فَضْلُ ٱللَّهِ عَلَيْكُمْ وَرَحْمَتُهُۥ وَأَنَّ ٱللَّهَ تَوَّابٌ حَكِيمٌ", num:10, surah:"النور" } },
+
+  { juz:19, fromSurah:"الفرقان", toSurah:"النمل",
+    from:{ ayah:"وَقَالَ ٱلَّذِينَ لَا يَرْجُونَ لِقَآءَنَا لَوْلَآ أُنزِلَ عَلَيْنَا ٱلْمَلَـٰٓئِكَةُ", num:21, surah:"الفرقان" },
+    to:{   ayah:"أَمَّن يَهْدِيكُمْ فِى ظُلُمَـٰتِ ٱلْبَرِّ وَٱلْبَحْرِ وَمَن يُرْسِلُ ٱلرِّيَـٰحَ", num:63, surah:"النمل" } },
+
+  { juz:20, fromSurah:"النمل", toSurah:"العنكبوت",
+    from:{ ayah:"فَلَمَّا جَآءَ أَمْرُنَا جَعَلْنَا عَـٰلِيَهَا سَافِلَهَا وَأَمْطَرْنَا عَلَيْهَا حِجَارَةً", num:82, surah:"النمل" },
+    to:{   ayah:"وَلَا تَكُونُوا۟ مِنَ ٱلْمُشْرِكِينَ", num:31, surah:"الروم" } },
+
+  { juz:21, fromSurah:"العنكبوت", toSurah:"الأحزاب",
+    from:{ ayah:"ٱتْلُ مَآ أُوحِىَ إِلَيْكَ مِنَ ٱلْكِتَـٰبِ وَأَقِمِ ٱلصَّلَوٰةَ", num:45, surah:"العنكبوت" },
+    to:{   ayah:"يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱذْكُرُوا۟ ٱللَّهَ ذِكْرًا كَثِيرًا", num:41, surah:"الأحزاب" } },
+
+  { juz:22, fromSurah:"الأحزاب", toSurah:"يس",
+    from:{ ayah:"وَمَن يَقْنُتْ مِنكُنَّ لِلَّهِ وَرَسُولِهِۦ وَتَعْمَلْ صَـٰلِحًا", num:31, surah:"الأحزاب" },
+    to:{   ayah:"وَمَآ أَنزَلْنَا عَلَىٰ قَوْمِهِۦ مِنۢ بَعْدِهِۦ مِن جُندٍ مِّنَ ٱلسَّمَآءِ", num:28, surah:"يس" } },
+
+  { juz:23, fromSurah:"يس", toSurah:"الزمر",
+    from:{ ayah:"وَمَآ أَنزَلْنَا عَلَىٰ قَوْمِهِۦ مِنۢ بَعْدِهِۦ مِن جُندٍ مِّنَ ٱلسَّمَآءِ", num:28, surah:"يس" },
+    to:{   ayah:"قُلِ ٱللَّهُمَّ فَاطِرَ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ عَـٰلِمَ ٱلْغَيْبِ وَٱلشَّهَـٰدَةِ", num:46, surah:"الزمر" } },
+
+  { juz:24, fromSurah:"الزمر", toSurah:"فصلت",
+    from:{ ayah:"فَمَنْ أَظْلَمُ مِمَّن كَذَبَ عَلَى ٱللَّهِ وَكَذَّبَ بِٱلصِّدْقِ إِذْ جَآءَهُۥ", num:32, surah:"الزمر" },
+    to:{   ayah:"وَلَوْ جَعَلْنَـٰهُ قُرْءَانًا أَعْجَمِيًّا لَّقَالُوا۟ لَوْلَا فُصِّلَتْ ءَايَـٰتُهُۥٓ", num:44, surah:"فصلت" } },
+
+  { juz:25, fromSurah:"فصلت", toSurah:"الزخرف",
+    from:{ ayah:"إِلَيْهِ يُرَدُّ عِلْمُ ٱلسَّاعَةِ وَمَا تَخْرُجُ مِن ثَمَرَٰتٍ مِّنْ أَكْمَامِهَا", num:47, surah:"فصلت" },
+    to:{   ayah:"فَٱصْفَحْ عَنْهُمْ وَقُلْ سَلَـٰمٌ ۚ فَسَوْفَ يَعْلَمُونَ", num:89, surah:"الزخرف" } },
+
+  { juz:26, fromSurah:"الأحقاف", toSurah:"الذاريات",
+    from:{ ayah:"حمٓ ۝ تَنزِيلُ ٱلْكِتَـٰبِ مِنَ ٱللَّهِ ٱلْعَزِيزِ ٱلْحَكِيمِ", num:1, surah:"الأحقاف" },
+    to:{   ayah:"فَتَوَلَّ عَنْهُمْ فَمَآ أَنتَ بِمَلُومٍ", num:54, surah:"الذاريات" } },
+
+  { juz:27, fromSurah:"الذاريات", toSurah:"الحديد",
+    from:{ ayah:"وَذَكِّرْ فَإِنَّ ٱلذِّكْرَىٰ تَنفَعُ ٱلْمُؤْمِنِينَ", num:55, surah:"الذاريات" },
+    to:{   ayah:"لِّيَعْلَمَ أَهْلُ ٱلْكِتَـٰبِ أَلَّا يَقْدِرُونَ عَلَىٰ شَىْءٍ مِّن فَضْلِ ٱللَّهِ", num:29, surah:"الحديد" } },
+
+  { juz:28, fromSurah:"المجادلة", toSurah:"التحريم",
+    from:{ ayah:"قَدْ سَمِعَ ٱللَّهُ قَوْلَ ٱلَّتِى تُجَـٰدِلُكَ فِى زَوْجِهَا وَتَشْتَكِىٓ إِلَى ٱللَّهِ", num:1, surah:"المجادلة" },
+    to:{   ayah:"يَـٰٓأَيُّهَا ٱلنَّبِىُّ لِمَ تُحَرِّمُ مَآ أَحَلَّ ٱللَّهُ لَكَ", num:1, surah:"التحريم" } },
+
+  { juz:29, fromSurah:"الملك", toSurah:"المرسلات",
+    from:{ ayah:"تَبَـٰرَكَ ٱلَّذِى بِيَدِهِ ٱلْمُلْكُ وَهُوَ عَلَىٰ كُلِّ شَىْءٍ قَدِيرٌ", num:1, surah:"الملك" },
+    to:{   ayah:"وَيْلٌ يَوْمَئِذٍ لِّلْمُكَذِّبِينَ", num:50, surah:"المرسلات" } },
+
+  { juz:30, fromSurah:"النبأ", toSurah:"الناس",
+    from:{ ayah:"عَمَّ يَتَسَآءَلُونَ ۝ عَنِ ٱلنَّبَإِ ٱلْعَظِيمِ", num:1, surah:"النبأ" },
+    to:{   ayah:"مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ", num:4, surah:"الناس" } },
+];
+
+const arabicNums = ['','الأول','الثاني','الثالث','الرابع','الخامس',
+  'السادس','السابع','الثامن','التاسع','العاشر',
+  'الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر',
+  'السادس عشر','السابع عشر','الثامن عشر','التاسع عشر','العشرون',
+  'الحادي والعشرون','الثاني والعشرون','الثالث والعشرون','الرابع والعشرون','الخامس والعشرون',
+  'السادس والعشرون','السابع والعشرون','الثامن والعشرون','التاسع والعشرون','الثلاثون'];
+
+let state = {};
+try { state = JSON.parse(localStorage.getItem('khatma_qambashawi') || '{}'); } catch(e) {}
+
+function save() {
+  try { localStorage.setItem('khatma_qambashawi', JSON.stringify(state)); } catch(e) {}
+}
+
+function updateStats() {
+  const done = Object.values(state).filter(v => v && v.done).length;
+  document.getElementById('countDone').textContent = done;
+  document.getElementById('countLeft').textContent = 30 - done;
+  document.getElementById('countPercent').textContent = Math.round(done/30*100) + '%';
+  document.getElementById('progressBar').style.width = (done/30*100) + '%';
+}
+
+function render() {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  ajzaa.forEach(({ juz, fromSurah, toSurah, from, to }) => {
+    const s = state[juz] || { done: false, name: '' };
+    const card = document.createElement('div');
+    card.className = 'card' + (s.done ? ' done' : '');
+    card.innerHTML = `
+      <div class="done-stamp">✅ تمّت القراءة</div>
+      <div class="card-header">
+        <div class="juz-badge">الجزء ${arabicNums[juz]}</div>
+        <div class="surah-range">من سورة <strong>${fromSurah}</strong> إلى سورة <strong>${toSurah}</strong></div>
+      </div>
+
+      <div class="ayah-block">
+        <div class="ayah-section">
+          <div class="ayah-tag start"><span class="dot"></span> تبدأ بـ</div>
+          <div class="ayah-text">${from.ayah}</div>
+          <div class="ayah-ref">
+            الآية &nbsp;<span class="badge-num">${from.num}</span>&nbsp; — سورة ${from.surah}
+          </div>
+        </div>
+        <hr class="ayah-divider"/>
+        <div class="ayah-section">
+          <div class="ayah-tag end"><span class="dot"></span> وتنتهي بـ</div>
+          <div class="ayah-text">${to.ayah}</div>
+          <div class="ayah-ref">
+            الآية &nbsp;<span class="badge-num">${to.num}</span>&nbsp; — سورة ${to.surah}
+          </div>
+        </div>
+      </div>
+
+      <div class="name-row">
+        <span class="name-label">القارئ:</span>
+        <input class="name-input" type="text" placeholder="اسم من سيقرأ هذا الجزء..." value="${(s.name||'').replace(/"/g,'&quot;')}" data-juz="${juz}" />
+      </div>
+      <button class="check-btn" data-juz="${juz}">
+        <span>${s.done ? '✅ تمّت القراءة بحمد الله' : '⬜ اضغط عند الانتهاء من القراءة'}</span>
+      </button>
+    `;
+    grid.appendChild(card);
+  });
+
+  grid.querySelectorAll('.name-input').forEach(inp => {
+    inp.addEventListener('input', e => {
+      const j = +e.target.dataset.juz;
+      if (!state[j]) state[j] = { done: false, name: '' };
+      state[j].name = e.target.value;
+      save();
+    });
+  });
+
+  grid.querySelectorAll('.check-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const j = +btn.dataset.juz;
+      if (!state[j]) state[j] = { done: false, name: '' };
+      state[j].done = !state[j].done;
+      save(); render(); updateStats();
+    });
+  });
+
+  updateStats();
+}
+
+render();
+</script>
+</body>
+</html>
